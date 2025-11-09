@@ -1,0 +1,103 @@
+/* ================================
+   GLOBAL STYLES
+================================ */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500&display=swap');
+
+body {
+  margin: 0;
+  height: 100vh;
+  font-family: 'Poppins', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background-size: 300% 300%;
+  animation: bgShift 10s ease infinite;
+  transition: background-color 0.5s ease;
+}
+
+/* Animated gradient background */
+@keyframes bgShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ================================
+   BUTTON CONTAINER
+================================ */
+#parent {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  padding: 30px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  box-shadow: 0 0 25px rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(8px);
+  transition: all 0.4s ease;
+
+  background: linear-gradient(45deg, #ab2a2a, green, aqua, pink, blue);
+}
+
+#parent:hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 40px rgba(255, 255, 255, 0.25);
+}
+
+/* ================================
+   COLOR BUTTONS
+================================ */
+#parent button {
+  border: none;
+  border-radius: 50%;
+  width: 70px;
+  height: 70px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: white;
+  transition: all 0.4s ease;
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+}
+
+#parent button:hover {
+  transform: scale(1.1) rotate(3deg);
+  box-shadow: 0 0 25px rgba(255, 255, 255, 0.4);
+}
+
+/* Special text color tweaks for better visibility */
+#pink, #aqua {
+  color: black;
+  font-weight: 700;
+}
+
+/* ================================
+   RESPONSIVE DESIGN
+================================ */
+@media (max-width: 768px) {
+  #parent {
+    gap: 15px;
+    padding: 20px;
+  }
+  #parent button {
+    width: 60px;
+    height: 60px;
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  #parent {
+    flex-direction: row;
+    flex-wrap: wrap;
+    padding: 15px;
+  }
+  #parent button {
+    width: 55px;
+    height: 55px;
+    font-size: 0.75rem;
+  }
+}
